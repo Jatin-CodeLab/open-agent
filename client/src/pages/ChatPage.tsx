@@ -10,6 +10,7 @@ import { ChatToolsMenu } from '../components/ChatToolsMenu.tsx';
 import { MessageInput } from '../components/MessageInput.tsx';
 import { MessageList } from '../components/MessageList.tsx';
 import { useSpeechRecognition } from '../hooks/useSpeechRecognition.ts';
+import { useTextSize } from '../hooks/useTextSize.ts';  
 
 type ActiveTool = { name: string; status: 'started' | 'finished' };
 
@@ -38,6 +39,7 @@ export function ChatPage() {
   const [newChatDisabledTools, setNewChatDisabledTools] = useState<string[]>([]);
   const [savingTools, setSavingTools] = useState(false);
   const voice = useSpeechRecognition({ value: prompt, onChange: setPrompt, onError: setError });
+  const { textSize, setTextSize } = useTextSize();
   const abortVoice = voice.abort;
   const bottom = useRef<HTMLDivElement>(null);
   const scrollContainerRef = useRef<HTMLElement>(null);
@@ -281,13 +283,31 @@ export function ChatPage() {
 
   return (
     <div className="flex h-dvh min-h-120 bg-background">
-      <ChatSidebar chats={chats} chatId={chatId} userName={user?.name} open={sidebarOpen} collapsed={sidebarCollapsed}
-        onNewChat={newChat} onRenameChat={handleRenameChat} onSignOut={() => void logout()} onClose={() => setSidebarOpen(false)}
-        onCollapse={collapseSidebar} />
+      <ChatSidebar
+        chats={chats}
+        chatId={chatId}
+        userName={user?.name}
+        open={sidebarOpen}
+        collapsed={sidebarCollapsed}
+        onNewChat={newChat}
+        onRenameChat={handleRenameChat}
+        onSignOut={() => void logout()}
+        onClose={() => setSidebarOpen(false)}
+        onCollapse={collapseSidebar}
+      />
       <main className="flex min-h-0 min-w-0 flex-1 flex-col">
-        <AppHeader title={title} sidebarCollapsed={sidebarCollapsed} onMenuClick={openSidebar} messages={messages} busy={busy} />
+        <AppHeader
+          title={title}
+          sidebarCollapsed={sidebarCollapsed}
+          onMenuClick={openSidebar}
+          messages={messages}
+          busy={busy}
+          textSize={textSize}
+          onTextSizeChange={setTextSize}
+        />
         <section
           ref={scrollContainerRef}
+          data-text-size={textSize}
           className="min-h-0 flex-1 overflow-y-auto px-5 pb-10 pt-4 sm:px-10"
           onScroll={(event) => {
             const container = event.currentTarget;
@@ -301,17 +321,40 @@ export function ChatPage() {
             lastScrollTopRef.current = scrollTop;
           }}
         >
-          <MessageList messages={messages} busy={busy} activeTools={activeTools} onSuggestion={applySuggestion} />
+          <MessageList
+            messages={messages}
+            busy={busy}
+            activeTools={activeTools}
+            onSuggestion={applySuggestion}
+          />
           <div ref={bottom} />
         </section>
         <div className="w-full px-4 pb-4 sm:px-10 sm:pb-6">
-          {error && <p role="alert" className="mx-auto mb-3 max-w-3xl px-2 text-sm text-danger">{error}</p>}
+          {error && (
+            <p role="alert" className="mx-auto mb-3 max-w-3xl px-2 text-sm text-danger">
+              {error}
+            </p>
+          )}
           <div className="mx-auto mb-2 max-w-3xl">
-            <ChatToolsMenu key={chatId ?? 'new'} disabledTools={disabledTools} busy={busy}
-              onLoad={loadChatTools} onChange={changeChatTools} />
+            <ChatToolsMenu
+              key={chatId ?? 'new'}
+              disabledTools={disabledTools}
+              busy={busy}
+              onLoad={loadChatTools}
+              onChange={changeChatTools}
+            />
           </div>
-          <MessageInput value={prompt} busy={busy || savingTools} inputRef={input} voice={voice} onChange={setPrompt} onSubmit={submit} />
-          <p className="mt-3 text-center text-xs text-muted">AI can make mistakes. Check important information.</p>
+          <MessageInput
+            value={prompt}
+            busy={busy || savingTools}
+            inputRef={input}
+            voice={voice}
+            onChange={setPrompt}
+            onSubmit={submit}
+          />
+          <p className="mt-3 text-center text-xs text-muted">
+            AI can make mistakes. Check important information.
+          </p>
         </div>
       </main>
     </div>
