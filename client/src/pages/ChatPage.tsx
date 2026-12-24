@@ -128,11 +128,11 @@ export function ChatPage() {
     };
   }, [abortVoice, chatId]);
 
-  useEffect(() => {
-    if (isNearBottomRef.current) {
-      bottom.current?.scrollIntoView({ behavior: 'auto' });
-    }
-  }, [messages]);
+useEffect(() => {
+  if (isNearBottomRef.current) {
+    bottom.current?.scrollIntoView?.({ behavior: 'auto' });
+  }
+}, [messages, chatId]);
 
   // Show the open chat's title in the browser tab. The cleanup restores the default
   // when the title changes and when this page unmounts, for example after sign-out.
