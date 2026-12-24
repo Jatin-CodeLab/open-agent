@@ -12,7 +12,10 @@ export function useTextSize() {
       if (savedSize === 'small' || savedSize === 'default' || savedSize === 'large') {
         return savedSize;
       }
-    } catch {}
+    } catch {
+      // localStorage may be unavailable.
+      console.warn('Unable to read text size from localStorage.');
+    }
 
     return 'default';
   });
@@ -20,7 +23,10 @@ export function useTextSize() {
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, textSize);
-    } catch {}
+    } catch {
+      // Continue working if localStorage is blocked.
+      console.warn('Unable to save text size to localStorage.');
+    }
   }, [textSize]);
 
   return { textSize, setTextSize };
