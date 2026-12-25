@@ -112,4 +112,51 @@ describe('AppHeader export', () => {
     expect(click).toHaveBeenCalledOnce();
     expect(revokeObjectURL).toHaveBeenCalledWith('blob:chat-export');
   });
+
+
+  it('activates Large text size when clicked', async () => {
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn(() => ({ matches: false })),
+    );
+
+    const onTextSizeChange = vi.fn();
+
+    const { rerender } = render(
+      <ThemeProvider>
+        <AppHeader
+          title="New chat"
+          sidebarCollapsed={false}
+          onMenuClick={vi.fn()}
+          messages={[]}
+          busy={false}
+          textSize="default"
+          onTextSizeChange={onTextSizeChange}
+        />
+      </ThemeProvider>,
+    );
+
+    const largeButton = screen.getByRole('button', { name: 'large text size' });
+
+    await userEvent.click(largeButton);
+
+    expect(onTextSizeChange).toHaveBeenCalledWith('large');
+
+    rerender(
+      <ThemeProvider>
+        <AppHeader
+          title="New chat"
+          sidebarCollapsed={false}
+          onMenuClick={vi.fn()}
+          messages={[]}
+          busy={false}
+          textSize="large"
+          onTextSizeChange={onTextSizeChange}
+        />
+      </ThemeProvider>,
+    );
+
+    expect(screen.getByRole('button', { name: 'large text size' })).toHaveAttribute('aria-pressed', 'true');
+  });
+
 });

@@ -173,15 +173,15 @@ html[data-theme='dark'] {
   }
 
   .markdown-content h1 {
-    font-size: 1.875rem;
+    font-size: 1.875em;
   }
 
   .markdown-content h2 {
-    font-size: 1.5rem;
+    font-size: 1.5em;
   }
 
   .markdown-content h3 {
-    font-size: 1.25rem;
+    font-size: 1.25em;
   }
 
   .markdown-content p {
@@ -234,7 +234,7 @@ html[data-theme='dark'] {
     border-radius: 12px;
     background: var(--code-background);
     color: var(--code-foreground);
-    font-size: 0.875rem;
+    font-size: 0.875em;
     line-height: 1.6;
   }
 
