@@ -123,15 +123,15 @@ html[data-theme='dark'] {
 }
 
 /* Chat text size controls */
-[data-text-size='small'] .markdown-content {
+[data-text-size='small'] :is(.markdown-content, .user-message) {
   font-size: 0.875rem;
 }
 
-[data-text-size='default'] .markdown-content {
+[data-text-size='default'] :is(.markdown-content, .user-message) {
   font-size: 1rem;
 }
 
-[data-text-size='large'] .markdown-content {
+[data-text-size='large'] :is(.markdown-content, .user-message) {
   font-size: 1.125rem;
 }
 

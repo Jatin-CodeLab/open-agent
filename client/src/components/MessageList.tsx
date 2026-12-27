@@ -64,7 +64,7 @@ export function MessageList({ messages, loading = false, busy, activeTools, onSu
         message.role === 'user' ? (
           <article
             key={message.id}
-            className="ml-auto w-fit max-w-[85%] whitespace-pre-wrap rounded-card bg-accent px-5 py-3.5 leading-7 text-accent-text text-[1em]"
+            className="user-message ml-auto w-fit max-w-[85%] whitespace-pre-wrap rounded-card bg-accent px-5 py-3.5 leading-7 text-accent-text"
           >
             {message.content}
           </article>
