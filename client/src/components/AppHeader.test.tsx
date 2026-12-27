@@ -189,7 +189,13 @@ describe('AppHeader account data export', () => {
 
     render(
       <ThemeProvider>
-        <AppHeader title="New chat" sidebarCollapsed={false} onMenuClick={vi.fn()} />
+        <AppHeader
+          title="New chat"
+          sidebarCollapsed={false}
+          onMenuClick={vi.fn()}
+          textSize="default"
+          onTextSizeChange={vi.fn()}
+        />
       </ThemeProvider>,
     );
 
@@ -235,7 +241,13 @@ describe('AppHeader account data export', () => {
 
     render(
       <ThemeProvider>
-        <AppHeader title="New chat" sidebarCollapsed={false} onMenuClick={vi.fn()} />
+        <AppHeader
+          title="New chat"
+          sidebarCollapsed={false}
+          onMenuClick={vi.fn()}
+          textSize="default"
+          onTextSizeChange={vi.fn()}
+        />
       </ThemeProvider>,
     );
 
