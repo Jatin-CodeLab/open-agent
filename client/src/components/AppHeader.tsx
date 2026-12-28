@@ -23,13 +23,11 @@ export function AppHeader({
   sidebarCollapsed,
   onMenuClick,
   messages = [],
+  onShortcutsClick,
   busy = false,
   textSize,
   onTextSizeChange,
 }: Props) {
-
-export function AppHeader({ title, sidebarCollapsed, onMenuClick, messages = [], busy = false, onShortcutsClick }: Props) {
-
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState('');
   function exportChat() {
@@ -64,19 +62,19 @@ export function AppHeader({ title, sidebarCollapsed, onMenuClick, messages = [],
         <Icon name="panel" />
       </IconButton>
       <p className="min-w-0 flex-1 truncate px-2 text-[15px] font-medium">{title}</p>
-{exportError && (
-  <p role="alert" className="text-xs text-danger">
-    {exportError}
-  </p>
-)}
-<button
-  type="button"
-  onClick={() => void handleExportData()}
-  disabled={exporting}
-  className="rounded-full bg-field px-3 py-1.5 text-xs font-medium text-text transition-colors hover:bg-hover disabled:opacity-60"
->
-  {exporting ? 'Exporting…' : 'Export my data'}
-</button>
+      {exportError && (
+        <p role="alert" className="text-xs text-danger">
+          {exportError}
+        </p>
+      )}
+      <button
+        type="button"
+        onClick={() => void handleExportData()}
+        disabled={exporting}
+        className="rounded-full bg-field px-3 py-1.5 text-xs font-medium text-text transition-colors hover:bg-hover disabled:opacity-60"
+      >
+        {exporting ? 'Exporting…' : 'Export my data'}
+      </button>
       <IconButton
         label="Export chat as Markdown"
         onClick={exportChat}
@@ -85,11 +83,9 @@ export function AppHeader({ title, sidebarCollapsed, onMenuClick, messages = [],
         <Icon name="download" />
       </IconButton>
 
-
       <TextSizeControl value={textSize} onChange={onTextSizeChange} />
 
-
-            {onShortcutsClick && (
+      {onShortcutsClick && (
         <IconButton label="Keyboard shortcuts" onClick={onShortcutsClick}>
           <Icon name="keyboard" />
         </IconButton>
