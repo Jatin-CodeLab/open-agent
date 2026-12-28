@@ -12,6 +12,7 @@ type Props = {
   sidebarCollapsed: boolean;
   onMenuClick: () => void;
   messages?: readonly Message[];
+  onShortcutsClick?: () => void;
   busy?: boolean;
   textSize: TextSize;
   onTextSizeChange: (size: TextSize) => void;
@@ -26,6 +27,9 @@ export function AppHeader({
   textSize,
   onTextSizeChange,
 }: Props) {
+
+export function AppHeader({ title, sidebarCollapsed, onMenuClick, messages = [], busy = false, onShortcutsClick }: Props) {
+
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState('');
   function exportChat() {
@@ -81,7 +85,15 @@ export function AppHeader({
         <Icon name="download" />
       </IconButton>
 
+
       <TextSizeControl value={textSize} onChange={onTextSizeChange} />
+
+
+            {onShortcutsClick && (
+        <IconButton label="Keyboard shortcuts" onClick={onShortcutsClick}>
+          <Icon name="keyboard" />
+        </IconButton>
+      )}
 
       <ThemeToggle />
     </header>
