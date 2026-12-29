@@ -4,7 +4,7 @@ import { IconButton } from './IconButton.tsx';
 import { ThemeToggle } from './ThemeToggle.tsx';
 import type { Message } from '../api/chats.ts';
 import { chatToMarkdown, chatTitleToFilename } from '../utils/chatMarkdown.ts';
-import TextSizeControl from './TextSizeControl';
+import TextSizeControl from './TextSizeControl.tsx';
 import type { TextSize } from '../hooks/useTextSize';
 import { ApiError, exportUserData } from '../api/client.ts';
 type Props = {
