@@ -61,7 +61,7 @@ export function AppHeader({
     }
   }
   return (
-    <header className="flex h-18 shrink-0 items-center gap-2 px-4 sm:px-6 lg:px-10">
+    <header className="flex min-h-18 shrink-0 flex-wrap items-center gap-2 px-4 py-2 sm:h-18 sm:flex-nowrap sm:px-6 sm:py-0 lg:px-10">
       <IconButton label="Open sidebar" onClick={onMenuClick} className={sidebarCollapsed ? '' : 'md:hidden'}>
         <Icon name="panel" />
       </IconButton>
