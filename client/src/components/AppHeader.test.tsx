@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Message } from '../api/chats.ts';
 import { ThemeProvider } from '../theme/ThemeProvider.tsx';
@@ -18,7 +19,7 @@ describe('AppHeader export', () => {
 
     const { rerender } = render(
       <ThemeProvider>
-        <AppHeader
+        <AppHeader onSearchClick={vi.fn()}
           title="New chat"
           sidebarCollapsed={false}
           onMenuClick={vi.fn()}
@@ -28,6 +29,7 @@ textSize="default"
 onTextSizeChange={vi.fn()}
 />
       </ThemeProvider>,
+      { wrapper: MemoryRouter },
     );
 
     expect(screen.getByRole('button', { name: 'Export chat as Markdown' })).toBeDisabled();
@@ -36,7 +38,7 @@ onTextSizeChange={vi.fn()}
 
     rerender(
       <ThemeProvider>
-        <AppHeader
+        <AppHeader onSearchClick={vi.fn()}
           title="New chat"
           sidebarCollapsed={false}
           onMenuClick={vi.fn()}
@@ -86,7 +88,7 @@ onTextSizeChange={vi.fn()}
 
     render(
       <ThemeProvider>
-        <AppHeader
+        <AppHeader onSearchClick={vi.fn()}
           title="Trip to Kyoto"
           sidebarCollapsed={false}
           onMenuClick={vi.fn()}
@@ -95,6 +97,7 @@ onTextSizeChange={vi.fn()}
           onTextSizeChange={vi.fn()}
         />
       </ThemeProvider>,
+      { wrapper: MemoryRouter },
     );
 
     await userEvent.click(screen.getByRole('button', { name: 'Export chat as Markdown' }));
@@ -123,7 +126,7 @@ onTextSizeChange={vi.fn()}
 
     const { rerender } = render(
       <ThemeProvider>
-        <AppHeader
+        <AppHeader onSearchClick={vi.fn()}
           title="New chat"
           sidebarCollapsed={false}
           onMenuClick={vi.fn()}
@@ -132,7 +135,7 @@ onTextSizeChange={vi.fn()}
           textSize="default"
           onTextSizeChange={onTextSizeChange}
         />
-      </ThemeProvider>,
+      </ThemeProvider>, { wrapper: MemoryRouter },
     );
 
     const largeButton = screen.getByRole('button', { name: 'large text size' });
@@ -143,7 +146,7 @@ onTextSizeChange={vi.fn()}
 
     rerender(
       <ThemeProvider>
-        <AppHeader
+        <AppHeader onSearchClick={vi.fn()}
           title="New chat"
           sidebarCollapsed={false}
           onMenuClick={vi.fn()}
@@ -193,10 +196,12 @@ describe('AppHeader account data export', () => {
           title="New chat"
           sidebarCollapsed={false}
           onMenuClick={vi.fn()}
+          onSearchClick={vi.fn()}
           textSize="default"
           onTextSizeChange={vi.fn()}
         />
       </ThemeProvider>,
+      { wrapper: MemoryRouter },
     );
 
     const exportPromise = userEvent.click(screen.getByRole('button', { name: 'Export my data' }));
@@ -245,10 +250,12 @@ describe('AppHeader account data export', () => {
           title="New chat"
           sidebarCollapsed={false}
           onMenuClick={vi.fn()}
+          onSearchClick={vi.fn()}
           textSize="default"
           onTextSizeChange={vi.fn()}
         />
       </ThemeProvider>,
+      { wrapper: MemoryRouter },
     );
 
     await userEvent.click(screen.getByRole('button', { name: 'Export my data' }));

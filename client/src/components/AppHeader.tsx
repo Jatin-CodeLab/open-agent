@@ -4,6 +4,7 @@ import { IconButton } from './IconButton.tsx';
 import { ThemeToggle } from './ThemeToggle.tsx';
 import type { Message } from '../api/chats.ts';
 import { chatToMarkdown, chatTitleToFilename } from '../utils/chatMarkdown.ts';
+import { Link } from 'react-router-dom';
 import TextSizeControl from './TextSizeControl.tsx';
 import type { TextSize } from '../hooks/useTextSize';
 import { ApiError, exportUserData } from '../api/client.ts';
@@ -11,6 +12,7 @@ type Props = {
   title: string;
   sidebarCollapsed: boolean;
   onMenuClick: () => void;
+  onSearchClick: () => void;
   messages?: readonly Message[];
   onShortcutsClick?: () => void;
   busy?: boolean;
@@ -18,10 +20,12 @@ type Props = {
   onTextSizeChange: (size: TextSize) => void;
 };
 
+
 export function AppHeader({
   title,
   sidebarCollapsed,
   onMenuClick,
+  onSearchClick,
   messages = [],
   onShortcutsClick,
   busy = false,
@@ -62,6 +66,10 @@ export function AppHeader({
         <Icon name="panel" />
       </IconButton>
       <p className="min-w-0 flex-1 truncate px-2 text-[15px] font-medium">{title}</p>
+
+      <IconButton label="Search messages" onClick={onSearchClick}>
+        <Icon name="search" />
+      </IconButton>
       {exportError && (
         <p role="alert" className="text-xs text-danger">
           {exportError}
@@ -92,6 +100,14 @@ export function AppHeader({
       )}
 
       <ThemeToggle />
+      <Link
+        to="/settings"
+        aria-label="Settings"
+        title="Settings"
+        className="grid size-10 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-hover hover:text-text"
+      >
+        <Icon name="user" />
+      </Link>
     </header>
   );
 }
