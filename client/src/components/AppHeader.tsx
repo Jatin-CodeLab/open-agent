@@ -1,3 +1,4 @@
+import type { RefObject } from 'react';
 import { useState } from 'react';
 import { Icon } from './Icon.tsx';
 import { IconButton } from './IconButton.tsx';
@@ -13,6 +14,7 @@ type Props = {
   title: string;
   loading?: boolean;
   sidebarCollapsed: boolean;
+  menuButtonRef?: RefObject<HTMLButtonElement | null>;
   onMenuClick: () => void;
   onSearchClick: () => void;
   messages?: readonly Message[];
@@ -27,6 +29,7 @@ export function AppHeader({
   title,
   loading = false,
   sidebarCollapsed,
+  menuButtonRef,
   onMenuClick,
   onSearchClick,
   messages = [],
@@ -76,7 +79,7 @@ export function AppHeader({
   }
   return (
     <header className="flex min-h-18 shrink-0 flex-wrap items-center gap-2 px-4 py-2 sm:h-18 sm:flex-nowrap sm:px-6 sm:py-0 lg:px-10">
-      <IconButton label="Open sidebar" onClick={onMenuClick} className={sidebarCollapsed ? '' : 'md:hidden'}>
+      <IconButton ref={menuButtonRef} label="Open sidebar" onClick={onMenuClick} className={sidebarCollapsed ? '' : 'md:hidden'}>
         <Icon name="panel" />
       </IconButton>
       <p className="min-w-0 flex-1 truncate px-2 text-[15px] font-medium">{title}</p>

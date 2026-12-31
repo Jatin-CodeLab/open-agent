@@ -1,3 +1,4 @@
+import { createRef } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
@@ -19,7 +20,7 @@ describe('AppHeader export', () => {
 
     const { rerender } = render(
       <ThemeProvider>
-        <AppHeader onSearchClick={vi.fn()}
+        <AppHeader menuButtonRef={createRef<HTMLButtonElement>()} onSearchClick={vi.fn()}
           title="New chat"
           sidebarCollapsed={false}
           onMenuClick={vi.fn()}
@@ -38,7 +39,7 @@ onTextSizeChange={vi.fn()}
 
     rerender(
       <ThemeProvider>
-        <AppHeader onSearchClick={vi.fn()}
+        <AppHeader menuButtonRef={createRef<HTMLButtonElement>()} onSearchClick={vi.fn()}
           title="New chat"
           sidebarCollapsed={false}
           onMenuClick={vi.fn()}
@@ -88,7 +89,7 @@ onTextSizeChange={vi.fn()}
 
     render(
       <ThemeProvider>
-        <AppHeader onSearchClick={vi.fn()}
+        <AppHeader menuButtonRef={createRef<HTMLButtonElement>()} onSearchClick={vi.fn()}
           title="Trip to Kyoto"
           sidebarCollapsed={false}
           onMenuClick={vi.fn()}
@@ -192,7 +193,7 @@ describe('AppHeader account data export', () => {
 
     render(
       <ThemeProvider>
-        <AppHeader
+        <AppHeader menuButtonRef={createRef<HTMLButtonElement>()}
           title="New chat"
           sidebarCollapsed={false}
           onMenuClick={vi.fn()}
@@ -246,7 +247,7 @@ describe('AppHeader account data export', () => {
 
     render(
       <ThemeProvider>
-        <AppHeader
+        <AppHeader menuButtonRef={createRef<HTMLButtonElement>()}
           title="New chat"
           sidebarCollapsed={false}
           onMenuClick={vi.fn()}
